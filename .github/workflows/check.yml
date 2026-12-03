@@ -1,0 +1,16 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: DeterminateSystems/nix-installer-action@v23
+      - name: flake check (HAL + icamerasrc builds, example eval)
+        run: nix flake check --no-update-lock-file
+      - name: example system drvPath
+        run: nix eval --no-update-lock-file --raw .#nixosConfigurations.example.config.system.build.toplevel.drvPath

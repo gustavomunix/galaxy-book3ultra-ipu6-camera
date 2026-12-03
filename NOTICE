@@ -1,0 +1,21 @@
+This repository contains Nix packaging and a NixOS module. Component
+licenses stay with their owners:
+
+- nix/pkgs/ov02c10-flip.py — from aphesist/galaxy-book3-ultra-ipu6-camera
+  (MIT, Copyright aphesist), copied verbatim.
+- The three HAL config fixes in nix/pkgs/ipu6ep-camera-hal-book3ultra.nix
+  (CSI-2 port 0 profile entry, OV02C10_1SG204N3 tuning selection,
+  sensor flip application) — ported from aphesist's Arch PKGBUILDs
+  (MIT) to a Nix derivation.
+- Intel ipu6-camera-hal — Apache-2.0 (Intel Corporation).
+- Intel ipu6-drivers — GPL-2.0 (Intel Corporation).
+- Intel ipu6-camera-bins — proprietary Intel binaries; redistribution
+  under the license in that repository. Not vendored here.
+- Intel icamerasrc — LGPL-2.1-or-later.
+- OV02C10 26 MHz driver and ipu-bridge fix — GPL-2.0, from
+  Andycodeman/samsung-galaxy-book-linux-fixes, consumed as a flake
+  input (not copied).
+- nixpkgs packages and the hardware.ipu6 NixOS module — MIT (NixOS
+  contributors), consumed from nixpkgs at build time.
+
+Original code in this repository is MIT (see LICENSE).

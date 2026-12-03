@@ -1,0 +1,20 @@
+--- a/config/linux/ipu6ep/sensors/ov02c10-uf.xml
++++ b/config/linux/ipu6ep/sensors/ov02c10-uf.xml
+@@ -67,7 +67,7 @@
+             <supportedAfMode value="OFF"/>
+         </StaticMetadata>
+ 
+-        <supportedTuningConfig value="NORMAL,VIDEO,OV02C10_1BG203N3_ADL,STILL_CAPTURE,VIDEO,OV02C10_1BG203N3_ADL" />
++        <supportedTuningConfig value="NORMAL,VIDEO,OV02C10_1SG204N3_ADL,STILL_CAPTURE,VIDEO,OV02C10_1SG204N3_ADL" />
+ 
+         <!-- The lard tags configuration. Every tag should be 4-characters. -->
+         <!-- <TuningMode, cmc tag, aiq tag, isp tag, others tag>  -->
+@@ -83,7 +83,7 @@
+         <gainLag value="2"/>
+         <ltmGainLag value="1"/>
+         <yuvColorRangeMode value="full"/> <!-- there are 2 yuv color range mode, like full, reduced. -->
+-        <graphSettingsFile value="graph_settings_OV02C10_1BG203N3_ADL.xml"/>
++        <graphSettingsFile value="graph_settings_OV02C10_1SG204N3_ADL.xml"/>
+         <graphSettingsType value="dispersed"/>
+         <enablePSysProcessor value="true"/>
+         <dvsType value="IMG_TRANS"/>
