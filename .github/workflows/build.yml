@@ -1,0 +1,26 @@
+name: build
+
+# Build completo semanal do host de exemplo: o check por push compila
+# HAL + icamerasrc e so avalia o toplevel; o driver PSYS (kernel) e o
+# sistema inteiro so quebram aqui. Ver docs/superpowers (risco aceito).
+on:
+  schedule:
+    - cron: "0 10 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'nix/**'
+      - 'flake.nix'
+      - 'flake.lock'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: DeterminateSystems/magic-nix-cache-action@v2
+      - name: Build do toplevel do exemplo (sistema completo)
+        run: nix build --no-update-lock-file --no-link .#nixosConfigurations.example.config.system.build.toplevel

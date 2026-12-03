@@ -2,6 +2,11 @@ name: check
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - 'LICENSE'
+      - 'NOTICE'
   pull_request:
   workflow_dispatch:
 jobs:
@@ -10,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: DeterminateSystems/magic-nix-cache-action@v2
       - name: flake check (HAL + icamerasrc builds, example eval)
         run: nix flake check --no-update-lock-file
       - name: example system drvPath
