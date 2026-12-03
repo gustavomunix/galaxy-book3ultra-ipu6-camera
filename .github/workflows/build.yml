@@ -21,6 +21,5 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: DeterminateSystems/nix-installer-action@v23
-      - uses: DeterminateSystems/magic-nix-cache-action@v2
       - name: Build do toplevel do exemplo (sistema completo)
         run: nix build --no-update-lock-file --no-link .#nixosConfigurations.example.config.system.build.toplevel
